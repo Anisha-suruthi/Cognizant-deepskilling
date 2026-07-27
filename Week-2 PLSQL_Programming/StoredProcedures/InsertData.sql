@@ -1,0 +1,9 @@
+INSERT INTO Accounts VALUES (101,1,'Savings',10000);
+INSERT INTO Accounts VALUES (102,2,'Savings',15000);
+INSERT INTO Accounts VALUES (103,3,'Current',20000);
+
+INSERT INTO Employees VALUES (1,'John','HR',50000);
+INSERT INTO Employees VALUES (2,'Alice','IT',60000);
+INSERT INTO Employees VALUES (3,'Bob','IT',70000);
+
+COMMIT;
