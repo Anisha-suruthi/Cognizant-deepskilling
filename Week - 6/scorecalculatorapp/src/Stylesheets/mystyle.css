@@ -1,0 +1,27 @@
+Name
+{
+font-weight:300;
+color:blue;
+}
+School
+{
+color:crimson;
+}
+.Name{
+    color:blue
+}
+.School{
+    color:brown
+}
+.Total
+{
+color:darkmagenta;
+}
+.Score{
+    color:green
+}
+formatstyle
+{
+text-align:center;
+font-size:large;
+}
