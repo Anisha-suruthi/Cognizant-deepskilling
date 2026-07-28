@@ -57,3 +57,10 @@ Week - 6-
 11. ReactJS-HOL
 12. ReactJS-HOL
 13. ReactJS-HOL
+
+Week - 7-
+1. Git-HOL
+2. Git-HOL
+3. Git-HOL
+4. Git-HOL
+5. Git-HOL
