@@ -1,0 +1,58 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <div class="avatar-section">
+      <div class="avatar">👩‍🎓</div>
+      <div class="user-info">
+        <h2>{{ student.name }}</h2>
+        <p class="email">{{ student.email }}</p>
+        <span class="badge dept-badge">{{ student.department }}</span>
+      </div>
+    </div>
+
+    <div class="profile-stats">
+      <div class="p-stat">
+        <span class="p-val">{{ student.gpa }}</span>
+        <span class="p-lbl">Cumulative GPA</span>
+      </div>
+      <div class="p-stat">
+        <span class="p-val">{{ (storeEnrolledCourses$ | async)?.length || serviceEnrolledCourses.length }}</span>
+        <span class="p-lbl">Active Enrolled Units</span>
+      </div>
+      <div class="p-stat">
+        <span class="p-val">{{ student.id }}</span>
+        <span class="p-lbl">Student ID</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 66 & 99. Registered Courses from EnrollmentService & NgRx Store Cross-Slice Selector -->
+  <div class="enrolled-section">
+    <h3>Registered Courses Overview (NgRx Cross-Slice State)</h3>
+    <div *ngIf="(storeEnrolledCourses$ | async) as courses">
+      <table *ngIf="courses.length > 0; else noEnrolled" class="courses-table">
+        <thead>
+          <tr>
+            <th>Course Code</th>
+            <th>Course Title</th>
+            <th>Credits</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let course of courses">
+            <td><strong>{{ course.code }}</strong></td>
+            <td>{{ course.name }}</td>
+            <td>{{ course.credits }} Credits</td>
+            <td>
+              <span class="status-pill passed">Enrolled ✅</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #noEnrolled>
+      <p class="no-courses-msg">No active courses enrolled currently.</p>
+    </ng-template>
+  </div>
+</div>

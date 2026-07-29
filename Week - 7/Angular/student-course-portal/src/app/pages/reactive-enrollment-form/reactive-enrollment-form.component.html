@@ -1,0 +1,134 @@
+<div class="form-page-container">
+  <div class="form-header">
+    <h2>Reactive Enrollment Form (FormBuilder, FormArray & Custom Validators)</h2>
+    <p>Advanced reactive form powered by RxJS async validation and dynamic FormArray controls.</p>
+  </div>
+
+  <!-- Success Banner -->
+  <div *ngIf="submitted" class="success-banner">
+    <span>✅ Reactive Enrollment request submitted successfully! Check console for full raw form payload.</span>
+  </div>
+
+  <!-- 50. Reactive Form Binding with [formGroup] -->
+  <form [formGroup]="enrollForm" (ngSubmit)="onSubmit()" class="enrollment-form" novalidate>
+
+    <!-- Student Name Control -->
+    <div class="form-group">
+      <label for="reactiveName">Student Full Name <span class="required">*</span></label>
+      <input 
+        id="reactiveName"
+        type="text" 
+        formControlName="studentName"
+        class="form-input"
+        placeholder="e.g. Anisha Suruthi"
+      />
+      <div class="error-container" *ngIf="enrollForm.get('studentName')?.touched && enrollForm.get('studentName')?.invalid">
+        <span class="error-msg" *ngIf="enrollForm.get('studentName')?.errors?.['required']">Name is required</span>
+        <span class="error-msg" *ngIf="enrollForm.get('studentName')?.errors?.['minlength']">Name must be at least 3 characters</span>
+      </div>
+    </div>
+
+    <!-- Student Email Control with Async Validator -->
+    <div class="form-group">
+      <label for="reactiveEmail">
+        Student Email Address <span class="required">*</span>
+        <span *ngIf="enrollForm.get('studentEmail')?.pending" class="pending-badge">Checking availability...</span>
+      </label>
+      <input 
+        id="reactiveEmail"
+        type="email" 
+        formControlName="studentEmail"
+        class="form-input"
+        placeholder="e.g. test@example.com (triggers async error)"
+      />
+      <div class="error-container" *ngIf="enrollForm.get('studentEmail')?.touched && enrollForm.get('studentEmail')?.invalid">
+        <span class="error-msg" *ngIf="enrollForm.get('studentEmail')?.errors?.['required']">Email is required</span>
+        <span class="error-msg" *ngIf="enrollForm.get('studentEmail')?.errors?.['email']">Please enter a valid email address</span>
+        <!-- 55. Async Validator Error Message -->
+        <span class="error-msg" *ngIf="enrollForm.get('studentEmail')?.errors?.['emailTaken']">
+          ⚠️ Email taken! Emails containing 'test@' are disallowed.
+        </span>
+      </div>
+    </div>
+
+    <!-- Course ID Control with Custom Sync Validator -->
+    <div class="form-group">
+      <label for="reactiveCourseId">Course ID Code <span class="required">*</span></label>
+      <input 
+        id="reactiveCourseId"
+        type="text" 
+        formControlName="courseId"
+        class="form-input"
+        placeholder="e.g. 101 or XX101 (XX triggers custom error)"
+      />
+      <div class="error-container" *ngIf="enrollForm.get('courseId')?.touched && enrollForm.get('courseId')?.invalid">
+        <span class="error-msg" *ngIf="enrollForm.get('courseId')?.errors?.['required']">Course ID is required</span>
+        <!-- 54. Custom Sync Validator Error Message -->
+        <span class="error-msg" *ngIf="enrollForm.get('courseId')?.errors?.['noCourseCode']">
+          🚫 Course code starting with XX is not allowed.
+        </span>
+      </div>
+    </div>
+
+    <!-- Preferred Semester Control -->
+    <div class="form-group">
+      <label for="reactiveSemester">Preferred Semester</label>
+      <select id="reactiveSemester" formControlName="preferredSemester" class="form-input">
+        <option value="Odd">Odd Semester</option>
+        <option value="Even">Even Semester</option>
+      </select>
+    </div>
+
+    <!-- 56 & 57. Dynamic FormArray for Additional Courses -->
+    <div class="form-group array-section">
+      <div class="array-header">
+        <label>Additional Optional Elective Courses (FormArray)</label>
+        <button type="button" (click)="addCourse()" class="btn btn-add">
+          + Add Another Course
+        </button>
+      </div>
+
+      <!-- Render FormArray controls -->
+      <div class="array-list" *ngIf="additionalCourses.controls.length > 0">
+        <div 
+          *ngFor="let ctrl of additionalCourses.controls; let i = index" 
+          class="array-item"
+        >
+          <input 
+            type="text" 
+            [formControl]="getFormControl(ctrl)"
+            class="form-input"
+            [placeholder]="'Elective Course #' + (i + 1) + ' Code/Name'"
+          />
+          <button type="button" (click)="removeCourse(i)" class="btn btn-remove">
+            Remove
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agree to Terms Checkbox -->
+    <div class="form-group checkbox-group">
+      <label class="checkbox-label">
+        <input type="checkbox" formControlName="agreeToTerms" />
+        <span>I agree to the university academic course guidelines <span class="required">*</span></span>
+      </label>
+      <div class="error-container" *ngIf="enrollForm.get('agreeToTerms')?.touched && enrollForm.get('agreeToTerms')?.invalid">
+        <span class="error-msg">You must accept the terms before proceeding</span>
+      </div>
+    </div>
+
+    <!-- Form Action Buttons -->
+    <div class="form-actions">
+      <!-- 51. Submit Button disabled when form is invalid -->
+      <button type="submit" [disabled]="enrollForm.invalid" class="btn btn-submit">
+        Submit Reactive Form
+      </button>
+
+      <button type="button" (click)="onReset()" class="btn btn-reset">
+        Reset Form
+      </button>
+    </div>
+
+  </form>
+</div>

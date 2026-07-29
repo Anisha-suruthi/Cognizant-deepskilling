@@ -1,0 +1,75 @@
+{
+  "courses": [
+    {
+      "id": 101,
+      "name": "Data Structures & Algorithms",
+      "code": "CS101",
+      "credits": 4,
+      "gradeStatus": "passed",
+      "description": "Core fundamentals of data organization, trees, graphs, and algorithmic efficiency."
+    },
+    {
+      "id": 102,
+      "name": "Database Management Systems",
+      "code": "CS102",
+      "credits": 3,
+      "gradeStatus": "passed",
+      "description": "Relational algebra, SQL, normalization, transaction management, and indexing."
+    },
+    {
+      "id": 103,
+      "name": "Full Stack Web Development with Angular",
+      "code": "CS103",
+      "credits": 4,
+      "gradeStatus": "pending",
+      "description": "Modern frontend Architecture, RxJS, state management, components, and HTTP REST APIs."
+    },
+    {
+      "id": 104,
+      "name": "Operating System Design",
+      "code": "CS104",
+      "credits": 3,
+      "gradeStatus": "failed",
+      "description": "Process scheduling, memory virtualization, concurrency, lock mechanisms, and filesystems."
+    },
+    {
+      "id": 105,
+      "name": "Artificial Intelligence & Machine Learning",
+      "code": "CS105",
+      "credits": 5,
+      "gradeStatus": "pending",
+      "description": "Supervised & unsupervised learning models, neural networks, optimization, and computer vision."
+    }
+  ],
+  "students": [
+    {
+      "id": 2026001,
+      "name": "Anisha Suruthi",
+      "email": "anisha.suruthi@university.edu",
+      "department": "Computer Science & Engineering",
+      "gpa": 3.8,
+      "courseId": 101
+    },
+    {
+      "id": 2026002,
+      "name": "John Doe",
+      "email": "john.doe@university.edu",
+      "department": "Software Engineering",
+      "gpa": 3.6,
+      "courseId": 101
+    },
+    {
+      "id": 2026003,
+      "name": "Jane Smith",
+      "email": "jane.smith@university.edu",
+      "department": "Data Science",
+      "gpa": 3.9,
+      "courseId": 103
+    }
+  ],
+  "enrollments": [
+    { "id": 1, "studentId": 2026001, "courseId": 101 },
+    { "id": 2, "studentId": 2026001, "courseId": 102 },
+    { "id": 3, "studentId": 2026001, "courseId": 103 }
+  ]
+}

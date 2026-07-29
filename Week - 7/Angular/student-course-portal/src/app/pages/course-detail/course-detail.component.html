@@ -1,0 +1,53 @@
+<div class="detail-container">
+  <div class="navigation-bar">
+    <a routerLink="/courses" class="back-link">← Back to Course Catalog</a>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-box">
+    <p>Loading course information...</p>
+  </div>
+
+  <div *ngIf="!isLoading && course" class="detail-card">
+    <div class="card-header">
+      <span class="code-badge">{{ course.code }}</span>
+      <span class="status-badge" [ngClass]="course.gradeStatus">{{ course.gradeStatus | uppercase }}</span>
+    </div>
+
+    <h2>{{ course.name }}</h2>
+    <p class="description">{{ course.description || 'Comprehensive module covering core theoretical and practical principles.' }}</p>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span class="meta-label">Course ID:</span>
+        <span class="meta-val">{{ course.id }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Academic Credits:</span>
+        <span class="meta-val">{{ course.credits | creditLabel }}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Department:</span>
+        <span class="meta-val">Computer Science & Software Engineering</span>
+      </div>
+    </div>
+
+    <!-- 87. Students section populated via RxJS switchMap -->
+    <div class="students-section">
+      <h3>Enrolled Students (switchMap API result)</h3>
+      <div *ngIf="enrolledStudents.length > 0; else noStudents">
+        <ul class="students-list">
+          <li *ngFor="let s of enrolledStudents">
+            👨‍🎓 <strong>{{ s.name }}</strong> ({{ s.email }}) — GPA: {{ s.gpa }}
+          </li>
+        </ul>
+      </div>
+      <ng-template #noStudents>
+        <p class="no-students">No enrolled students returned for this course ID.</p>
+      </ng-template>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && !course" class="error-box">
+    <p>Course not found for ID: {{ courseId }}</p>
+  </div>
+</div>

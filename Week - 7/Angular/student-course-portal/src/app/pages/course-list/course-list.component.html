@@ -1,0 +1,60 @@
+<div class="course-list-container">
+  <div class="page-header">
+    <h2 appHighlight="#eff6ff">Available Course Catalog</h2>
+    <p class="subtitle">Browse, inspect details, and enroll in available semester modules.</p>
+    <p *ngIf="searchParam" class="query-badge">
+      🔍 Filtered by URL Query Param: <strong>{{ searchParam }}</strong>
+    </p>
+  </div>
+
+  <!-- 96. NgRx Error Indicator -->
+  <div *ngIf="error$ | async as err" class="error-banner">
+    ⚠️ Store Error: {{ err }}
+  </div>
+
+  <!-- 96. Loading Indicator using NgRx selectCoursesLoading with async pipe -->
+  <div *ngIf="loading$ | async; else courseContent" class="loading-spinner">
+    <div class="spinner"></div>
+    <p>Loading courses from NgRx Store & API...</p>
+  </div>
+
+  <ng-template #courseContent>
+    <!-- 96. Render courses list using async pipe (courses$ | async) -->
+    <div *ngIf="(courses$ | async) as courses">
+      <div *ngIf="courses.length > 0; else noCourses" class="course-grid">
+        <div *ngFor="let c of courses; let i = index; trackBy: trackByCourseId" class="card-wrapper">
+          <app-course-card
+            [course]="c"
+            [isEnrolled]="((enrolledIds$ | async) || []).includes(c.id)"
+            (enrollRequested)="onEnroll($event)"
+          >
+          </app-course-card>
+          
+          <button (click)="navigateToCourse(c.id)" class="btn-view-details">
+            Inspect Detail Route (/courses/{{ c.id }}) →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 24. Display selected course ID below list -->
+    <div class="selection-banner" *ngIf="selectedCourseId" [appHighlight]="'#dbeafe'">
+      <p class="selected-id-text">
+        🎯 Selected course ID: <strong>{{ selectedCourseId }}</strong>
+      </p>
+    </div>
+
+    <!-- 62 & 67. Widgets demonstrating Singleton & Component-Level DI -->
+    <div class="di-widgets-row">
+      <app-course-summary-widget></app-course-summary-widget>
+      <app-notification></app-notification>
+    </div>
+  </ng-template>
+
+  <!-- 28. Fallback Template -->
+  <ng-template #noCourses>
+    <div class="empty-state">
+      <p>No courses available in store.</p>
+    </div>
+  </ng-template>
+</div>

@@ -1,0 +1,120 @@
+<div class="form-page-container">
+  <div class="form-header">
+    <h2>Student Course Enrollment (Template-Driven Form)</h2>
+    <p>Fill out the form below to request enrollment in your desired semester course module.</p>
+  </div>
+
+  <!-- 46. Success Message Banner -->
+  <div *ngIf="submitted" class="success-banner">
+    <span>✅ Enrollment request submitted successfully!</span>
+  </div>
+
+  <!-- 39. Template-Driven Form with NgForm Reference -->
+  <form #enrollForm="ngForm" (ngSubmit)="onSubmit(enrollForm)" class="enrollment-form" novalidate>
+    
+    <!-- 43 & 44. Student Name Control -->
+    <div class="form-group">
+      <label for="studentName">Student Full Name <span class="required">*</span></label>
+      <input 
+        type="text"
+        id="studentName"
+        name="studentName"
+        [(ngModel)]="studentName"
+        #nameCtrl="ngModel"
+        required
+        minlength="3"
+        class="form-input"
+        placeholder="e.g. Anisha Suruthi"
+      />
+      <!-- Validation Errors -->
+      <div class="error-container" *ngIf="nameCtrl.touched && nameCtrl.invalid">
+        <span class="error-msg" *ngIf="nameCtrl.errors?.['required']">Name is required</span>
+        <span class="error-msg" *ngIf="nameCtrl.errors?.['minlength']">Name must be at least 3 characters</span>
+      </div>
+    </div>
+
+    <!-- 43 & 44. Student Email Control -->
+    <div class="form-group">
+      <label for="studentEmail">Student Email Address <span class="required">*</span></label>
+      <input 
+        type="email"
+        id="studentEmail"
+        name="studentEmail"
+        [(ngModel)]="studentEmail"
+        #emailCtrl="ngModel"
+        required
+        email
+        class="form-input"
+        placeholder="e.g. student@university.edu"
+      />
+      <div class="error-container" *ngIf="emailCtrl.touched && emailCtrl.invalid">
+        <span class="error-msg" *ngIf="emailCtrl.errors?.['required']">Email is required</span>
+        <span class="error-msg" *ngIf="emailCtrl.errors?.['email']">Please enter a valid email address</span>
+      </div>
+    </div>
+
+    <!-- 43 & 44. Course ID Control -->
+    <div class="form-group">
+      <label for="courseId">Course ID <span class="required">*</span></label>
+      <input 
+        type="number"
+        id="courseId"
+        name="courseId"
+        [(ngModel)]="courseId"
+        #courseCtrl="ngModel"
+        required
+        class="form-input"
+        placeholder="e.g. 101"
+      />
+      <div class="error-container" *ngIf="courseCtrl.touched && courseCtrl.invalid">
+        <span class="error-msg" *ngIf="courseCtrl.errors?.['required']">Course ID is required</span>
+      </div>
+    </div>
+
+    <!-- 39. Preferred Semester Select Control -->
+    <div class="form-group">
+      <label for="preferredSemester">Preferred Semester</label>
+      <select 
+        id="preferredSemester"
+        name="preferredSemester"
+        [(ngModel)]="preferredSemester"
+        class="form-input"
+      >
+        <option value="Odd">Odd Semester (Fall / Term 1)</option>
+        <option value="Even">Even Semester (Spring / Term 2)</option>
+      </select>
+    </div>
+
+    <!-- 43 & 44. Agree to Terms Checkbox -->
+    <div class="form-group checkbox-group">
+      <label class="checkbox-label">
+        <input 
+          type="checkbox"
+          id="agreeToTerms"
+          name="agreeToTerms"
+          [(ngModel)]="agreeToTerms"
+          #termsCtrl="ngModel"
+          required
+        />
+        <span>I agree to the university academic course guidelines <span class="required">*</span></span>
+      </label>
+      <div class="error-container" *ngIf="termsCtrl.touched && termsCtrl.invalid">
+        <span class="error-msg" *ngIf="termsCtrl.errors?.['required']">You must accept the terms before proceeding</span>
+      </div>
+    </div>
+
+    <!-- Form Action Buttons -->
+    <div class="form-actions">
+      <!-- 41. Submit button disabled when form is invalid -->
+      <button type="submit" [disabled]="enrollForm.invalid" class="btn btn-submit">
+        Submit Enrollment
+      </button>
+
+      <!-- 47. Reset button -->
+      <button type="button" (click)="onReset(enrollForm)" class="btn btn-reset">
+        Reset Form
+      </button>
+    </div>
+
+  </form>
+</div>

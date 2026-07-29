@@ -1,0 +1,63 @@
+<div class="home-container">
+  <section class="hero-card">
+    <!-- String Interpolation -->
+    <h1 class="welcome-heading">Welcome to {{ portalName }}</h1>
+    <p class="description">
+      Your central hub to browse university courses, track academic progress, manage course enrollments, and check semester grades seamlessly.
+    </p>
+
+    <!-- Interactive Data Binding Section -->
+    <div class="interactive-panel">
+      <h3>Interactive Portal Actions</h3>
+      <div class="action-row">
+        <!-- Property Binding & Event Binding -->
+        <button class="btn btn-primary" [disabled]="!isPortalActive" (click)="onEnrollClick()">
+          Enroll Now
+        </button>
+        <span *ngIf="message" class="alert-message">{{ message }}</span>
+      </div>
+
+      <!-- Two-Way Binding with ngModel -->
+      <div class="search-box">
+        <label for="search">Quick Course Search:</label>
+        <input 
+          id="search"
+          type="text" 
+          [(ngModel)]="searchTerm" 
+          placeholder="Type to search courses..." 
+          class="form-control"
+        />
+        <p class="live-search-output" *ngIf="searchTerm">
+          Searching for: <strong>{{ searchTerm }}</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Row showing 3 values -->
+  <section class="stats-container">
+    <div class="stat-card">
+      <div class="stat-icon">📚</div>
+      <div class="stat-info">
+        <span class="stat-value">{{ coursesAvailable }}</span>
+        <span class="stat-label">Courses Available</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-info">
+        <span class="stat-value">{{ enrolledCount }}</span>
+        <span class="stat-label">Enrolled</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🌟</div>
+      <div class="stat-info">
+        <span class="stat-value">{{ gpa }}</span>
+        <span class="stat-label">GPA</span>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,44 @@
+<div 
+  class="course-card" 
+  [ngClass]="cardClasses" 
+  [ngStyle]="borderStyle"
+  [appHighlight]="'#e0f2fe'"
+>
+  <div class="card-header">
+    <span class="course-code">{{ course.code }}</span>
+    
+    <div [ngSwitch]="course.gradeStatus" class="badge-container">
+      <span *ngSwitchCase="'passed'" class="badge badge-passed">Passed</span>
+      <span *ngSwitchCase="'failed'" class="badge badge-failed">Failed</span>
+      <span *ngSwitchCase="'pending'" class="badge badge-pending">Pending</span>
+      <span *ngSwitchDefault class="badge badge-pending">Pending</span>
+    </div>
+  </div>
+
+  <h3 class="course-title">{{ course.name }}</h3>
+
+  <p class="course-credits">
+    <strong>Credits:</strong> {{ course.credits | creditLabel }}
+  </p>
+
+  <p class="course-id">
+    <small>ID: {{ course.id }}</small>
+  </p>
+
+  <div *ngIf="isExpanded" class="details-section">
+    <p><strong>Department:</strong> Computer Science & Engineering</p>
+    <p><strong>Instructor:</strong> Prof. Dr. Alan Turing</p>
+    <p><strong>Status:</strong> {{ course.credits >= 4 ? 'Full Core Unit' : 'Standard Unit' }}</p>
+  </div>
+
+  <div class="card-actions">
+    <!-- 65, 100. Enroll/Unenroll Button label toggling using async pipe & store enrolledIds -->
+    <button class="btn btn-enroll" (click)="onEnrollToggle($event)">
+      {{ ((enrolledIds$ | async) || []).includes(course.id) ? 'Unenroll' : 'Enroll' }}
+    </button>
+
+    <button class="btn btn-secondary" (click)="toggleDetails()">
+      {{ isExpanded ? 'Hide Details' : 'Show Details' }}
+    </button>
+  </div>
+</div>
